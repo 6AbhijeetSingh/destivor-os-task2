@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destivor OS | Command Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="command-center">
+        
+        <nav class="sidebar">
+            <div class="brand">
+                <h2>DESTIVOR OS</h2>
+                <p>System V 2.0</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Command Grid</a></li>
+                <li><a href="#">Neural Logs</a></li>
+                <li><a href="#">System Diagnostics</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area (Using CSS Grid) -->
+        <main class="dashboard-grid">
+            
+            <!-- Panel 1: The Form -->
+            <section class="panel form-panel">
+                <h3>Initialize Protocol</h3>
+                
+                <!-- The Form Element -->
+                <form id="protocol-form">
+                    
+                    <!-- Email Input Group -->
+                    <div class="input-group">
+                        <label for="agent-email">Subject ID (Email)</label>
+                        <!-- type="text" used here so our custom JS handles the email validation later -->
+                        <input type="text" id="agent-email" placeholder="agent@destivor.os">
+                        <span class="error-msg" id="email-error"></span>
+                    </div>
+                    
+                    <!-- Text Input Group -->
+                    <div class="input-group">
+                        <label for="task-name">Protocol Directive (Task)</label>
+                        <input type="text" id="task-name" placeholder="e.g., 100 reps muscular augmentation">
+                        <span class="error-msg" id="task-error"></span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="neon-btn">EXECUTE DIRECTIVE</button>
+                </form>
+            </section>
+
+            <!-- Panel 2: The To-Do List -->
+            <section class="panel task-panel">
+                <h3>Active Augmentation</h3>
+                
+                <!-- This UL will hold our dynamically generated list items -->
+                <ul id="task-list" class="task-list">
+                    <!-- Hardcoded a dummy task so we can see our CSS styling -->
+                    <li class="task-item">
+                        <span class="task-text">System Boot Sequence Verified</span>
+                        <button class="delete-btn">TERMINATE</button>
+                    </li>
+                </ul>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

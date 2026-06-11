@@ -1,0 +1,244 @@
+/* --- System Variables --- */
+:root {
+    --bg-color: #050505;
+    --panel-bg: rgba(20, 20, 25, 0.85);
+    --neon-accent: #00ffcc;
+    --text-main: #e0e0e0;
+    --text-muted: #888888;
+    --border-glow: 0 0 10px rgba(0, 255, 204, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    background-image: radial-gradient(circle at top right, #111 0%, #000 100%);
+    min-height: 100vh;
+}
+
+/* --- The Master Layout --- */
+.command-center {
+    display: flex; /* Sidebar and Grid next to each other */
+    min-height: 100vh;
+}
+
+/* --- Sidebar Navigation (Flexbox) --- */
+.sidebar {
+    width: 260px;
+    background: rgba(10, 10, 12, 0.95);
+    border-right: 1px solid var(--neon-accent);
+    box-shadow: 2px 0 15px rgba(0, 255, 204, 0.05);
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.brand h2 {
+    color: var(--neon-accent);
+    text-shadow: 0 0 8px var(--neon-accent);
+    letter-spacing: 2px;
+}
+
+.brand p {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-top: 5px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    display: block;
+    border-left: 3px solid transparent;
+}
+
+.nav-links a.active, .nav-links a:hover {
+    background: rgba(0, 255, 204, 0.1);
+    color: var(--neon-accent);
+    border-left: 3px solid var(--neon-accent);
+}
+
+/* --- Main Dashboard Area (CSS Grid) --- */
+.dashboard-grid {
+    flex-grow: 1;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Creates two equal columns */
+    gap: 30px;
+    align-items: start;
+}
+
+/* --- Reusable Panel Style --- */
+.panel {
+    background: var(--panel-bg);
+    border: 1px solid rgba(0, 255, 204, 0.2);
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: var(--border-glow);
+    backdrop-filter: blur(10px);
+}
+
+.panel h3 {
+    color: var(--neon-accent);
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    border-bottom: 1px dashed var(--text-muted);
+    padding-bottom: 10px;
+    text-transform: uppercase;
+}
+
+/* --- Responsive Design / Media Queries --- */
+@media (max-width: 900px) {
+    .command-center {
+        flex-direction: column; /* Stacks sidebar on top of content */
+    }
+    
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--neon-accent);
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+    }
+
+    .brand { margin-bottom: 0; }
+    
+    .nav-links {
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr; /* Stacks the two panels on top of each other */
+        padding: 20px;
+    }
+}
+/* --- Form Styling --- */
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(0, 255, 204, 0.3);
+    border-radius: 4px;
+    color: var(--text-main);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: var(--neon-accent);
+    box-shadow: 0 0 10px rgba(0, 255, 204, 0.2);
+}
+
+.error-msg {
+    color: #ff3366; /* Neon pink/red for system errors */
+    font-size: 0.8rem;
+    display: block;
+    margin-top: 5px;
+    min-height: 15px;
+}
+
+/* Form Submit Button */
+.form-panel .neon-btn {
+    width: 100%;
+    background: transparent;
+    color: var(--neon-accent);
+    border: 1px solid var(--neon-accent);
+    padding: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.form-panel .neon-btn:hover {
+    background: var(--neon-accent);
+    color: #000;
+    box-shadow: 0 0 15px var(--neon-accent);
+}
+
+/* --- Task List Styling --- */
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-item {
+    background: rgba(0, 0, 0, 0.5);
+    border-left: 3px solid var(--neon-accent);
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 0 4px 4px 0;
+    animation: slideIn 0.3s ease-out; /* Smooth entrance animation for JS later */
+}
+
+.task-text {
+    font-size: 0.95rem;
+}
+
+/* The Delete Button */
+.delete-btn {
+    background: transparent;
+    color: #ff3366;
+    border: 1px solid #ff3366;
+    padding: 5px 10px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+    letter-spacing: 1px;
+}
+
+.delete-btn:hover {
+    background: #ff3366;
+    color: #000;
+    box-shadow: 0 0 10px #ff3366;
+}
+
+/* Animation keyframes */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-15px); }
+    to { opacity: 1; transform: translateX(0); }
+}
